@@ -9,6 +9,16 @@ from pydub import AudioSegment
 from gigachat import GigaChat
 
 app = Flask(__name__)
+
+CERT_PATH = os.path.join(
+    os.path.dirname(__file__),
+    "russian_trusted_root_ca_pem.crt"
+)
+if not os.path.isfile(CERT_PATH):
+    raise FileNotFoundError(
+        f"Сертификат не найден: {CERT_PATH}"
+    )
+  
 logging.basicConfig(level=logging.INFO)
 
 MAX_TEXT_LEN = 500
@@ -177,12 +187,10 @@ def chat():
             credentials=GIGACHAT_CREDENTIALS,
             scope=GIGACHAT_SCOPE,
             model=GIGACHAT_MODEL,
-            verify_ssl_certs=True
+            verify_ssl_certs=True,
+            ca_bundle_file=CERT_PATH
         ) as giga:
-
-            response = giga.chat({
-                "messages": messages
-            })
+            response = giga.chat({"messages": messages})
 
             answer = response.choices[0].message.content
 
