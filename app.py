@@ -59,12 +59,13 @@ def check_api_key():
 
 @app.before_request
 def protect_api():
-    if request.path == "/":
+    # Публичные маршруты
+    if request.path in ("/", "/tts", "/health"):
         return None
 
+    # Остальные маршруты защищены API-ключом
     if not check_api_key():
         return jsonify({"error": "Unauthorized"}), 401
-
 
 # -------------------------
 # TTS
