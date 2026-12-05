@@ -134,6 +134,14 @@ def tts():
 # GigaChat
 # -------------------------
 
+@app.route("/health", methods=["GET"])
+def health_check():
+    return jsonify({
+        "status": "ok",
+        "service": "SmartPot",
+        "tts": True
+    })
+    
 @app.route("/chat", methods=["POST"])
 def chat():
     if not GIGACHAT_CREDENTIALS:
